@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEONATOLOGIA — compêndio clínico da concepção aos 28 dias. Reanimação, ventilação, triagens, fototerapia, investigação e tratamento neonatal.">
+  <meta name="theme-color" content="#f9f7ff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>NEONATOLOGIA · Compêndio clínico</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="neo-gibi.css">
+  <script src="content.js" defer></script>
+  <script src="calc.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="neo-gibi.js" defer></script>
+<style id="pp-escuro">
+/* ===== tema escuro deste site — acento #7dd3c0 ===== */
+:root,html,body{
+  --pp-ac:#7dd3c0; --pp-bg:#0a1114; --pp-bg2:#181f22; --pp-bg3:#22282b;
+  --pp-fg:#f2f1ee; --pp-mut:#707476; --pp-line:#2c3234; --pp-line2:#3f4547;
+  /* herda a intenção do site: sobrescreve o que ele declara */
+  --bg:#0a1114 !important; --background:#0a1114 !important; --paper:#0a1114 !important;
+  --base:#0a1114 !important; --fundo:#0a1114 !important; --body-bg:#0a1114 !important;
+  --panel:#181f22 !important; --surface:#181f22 !important; --card:#181f22 !important;
+  --bg2:#181f22 !important; --bg-2:#181f22 !important; --surface-2:#22282b !important;
+  --fg:#f2f1ee !important; --text:#f2f1ee !important; --ink:#f2f1ee !important;
+  --foreground:#f2f1ee !important; --cor-texto:#f2f1ee !important;
+  --muted:#707476 !important; --dim:#707476 !important; --sub:#707476 !important;
+  --hint:#707476 !important; --muted-foreground:#707476 !important;
+  --line:#2c3234 !important; --border:#2c3234 !important; --rule:#2c3234 !important;
+  --borda:#2c3234 !important; --divider:#2c3234 !important;
+  --accent:#7dd3c0 !important; --primary:#7dd3c0 !important; --cor:#7dd3c0 !important;
+  --brand:#7dd3c0 !important; --destaque:#7dd3c0 !important;
+  color-scheme:dark !important;
+}
+/* camada de segurança: só o que ficou claro sem variável */
+html,body{background:#0a1114 !important;color:#f2f1ee !important}
+body>header,body>nav,body>aside,nav.site,header.site{
+  background:#181f22 !important;border-color:#2c3234 !important;color:#f2f1ee !important}
+body>main,body>footer{background:#0a1114 !important;color:#f2f1ee !important}
+table th{background:#22282b !important;color:#f2f1ee !important;border-color:#2c3234 !important}
+table td{border-color:#2c3234 !important}
+input,select,textarea{
+  background:#181f22 !important;color:#f2f1ee !important;border:1px solid #3f4547 !important}
+input::placeholder,textarea::placeholder{color:#707476 !important}
+input:focus,select:focus,textarea:focus{border-color:#7dd3c0 !important}
+button:hover,.btn:hover{border-color:#7dd3c0 !important;color:#7dd3c0 !important}
+/* imagens e cores fixas muito claras: não deixar "estourar" no escuro */
+img,svg{max-width:100%}
+@media print{
+  :root,html,body{--bg:#fff !important;--fg:#000 !important;background:#fff !important;color:#000 !important}
+  body>header,body>nav,body>aside{background:#fff !important}
+}
+</style>
+</head>
+<body class="neo-gibi-2026">
+<style id="pp-barra-voltar">
+#pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;
+display:flex;align-items:center;gap:14px;padding:0 16px;
+background:#080808;border-bottom:1px solid #232323;
+font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+-webkit-font-smoothing:antialiased;box-shadow:0 2px 18px rgba(0,0,0,.55)}
+#pp-voltar{display:inline-flex;align-items:center;gap:10px;
+background:#f4f4f2;color:#080808;border:0;cursor:pointer;
+font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+padding:0 24px;height:42px;white-space:nowrap;min-height:0;
+transition:background .15s,color .15s,transform .12s}
+#pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;
+outline-offset:-1px;transform:translateX(-2px)}
+#pp-voltar span{font-size:15px;line-height:1;letter-spacing:0}
+#pp-barra .pp-sep{width:1px;height:22px;background:#2f2f2f;flex:0 0 auto}
+#pp-barra .pp-logo{display:flex;align-items:center;gap:8px;color:#f4f4f2;text-decoration:none;
+font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#pp-barra .pp-logo i{width:20px;height:20px;border:1.5px solid #f4f4f2;border-radius:50%;
+display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}
+#pp-barra .pp-nome{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
+letter-spacing:.18em;text-transform:uppercase;color:#8a8a86;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+@media(max-width:640px){#pp-barra{height:54px;padding:0 10px;gap:10px}
+ #pp-voltar{height:38px;padding:0 14px;font-size:10px;letter-spacing:.1em}
+ #pp-barra .pp-nome{display:none}}
+@media print{#pp-barra{display:none!important}}
+</style>
+<div id="pp-barra" role="navigation" aria-label="Retornar ao painel">
+  <button id="pp-voltar" type="button" title="Retornar ao Painel Pediátrico">
+    <span aria-hidden="true">←</span> Retornar ao painel
+  </button>
+  <span class="pp-sep" aria-hidden="true"></span>
+  <a class="pp-logo" href="https://iagochaves3-cell.github.io/site-painel-pediatrico/"><i>PP</i>acervo pediátrico</a>
+  <span class="pp-nome">Neonatologia</span>
+</div>
+<script>
+(function(){
+"use strict";
+var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/";
+function volta(){{
+  try{{ if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){{
+    window.parent.PAINEL_VOLTAR(); return; }} }}catch(e){{}}
+  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){{
+    history.back(); return; }}
+  window.location.href=PAINEL;
+}}
+(function(){{ var b=document.getElementById("pp-barra");
+  function ajusta(){{ var h=b.offsetHeight||60;
+    document.body.style.setProperty("padding-top",h+"px","important");
+    document.body.style.setProperty("box-sizing","border-box","important"); }}
+  ajusta(); window.addEventListener("resize",ajusta); window.addEventListener("load",ajusta);
+}})();
+document.getElementById("pp-voltar").addEventListener("click",volta);
+document.addEventListener("keydown",function(e){{
+  if(e.key==="Escape"&&!e.defaultPrevented) volta(); }});
+}})();
+</script>
+
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="header neo-gibi-masthead">
+    <a class="brand" href="#inicio" aria-label="Neonatologia, início"><span class="brand-mark" aria-hidden="true">N<span>+</span></span><span>NEONATOLOGIA<small>COMPÊNDIO CLÍNICO</small></span></a>
+    <nav class="topnav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a><a href="#catalogo">Capítulos</a><a href="#mapa">Mapa de temas</a><a href="#calculos">Cálculos</a><a href="#fontes">Fontes</a>
+    </nav>
+    <a class="download" href="NEONATOLOGIA_Compendio_2026-11-05.pdf" download>↓ <span>PDF completo</span></a>
+    <a class="download" id="neo-cuidados-rn-pdf" href="assets/NEONATOLOGIA_CUIDADOS_RECEM_NASCIDO_ECARD_FINAL_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir PDF: Cuidados com o recém-nascido (2026)">CUIDADOS COM O RN</a>
+  </header>
+  <div class="searchbar"><label for="global-search">Buscar no compêndio</label><div class="searchbox"><span aria-hidden="true">⌕</span><input type="search" id="global-search" placeholder="Ex.: fototerapia, CPAP, sífilis, triagem..." autocomplete="off"><kbd>/</kbd><button id="clear-search" aria-label="Limpar busca" hidden>×</button></div><span id="search-status" class="search-status" aria-live="polite"></span></div>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Índice de navegação"></aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer class="footer"><strong>NEONATOLOGIA</strong><span>Da concepção aos 28 dias · Revisão 05.11.2026 · <a href="https://anvisa-oficial.iagovalmeida.chatgpt.site/#arquivos" target="_blank" rel="noopener noreferrer">Fontes oficiais do projeto ANVISA ↗</a> · <a href="fontes-projeto-anvisa.json" target="_blank" rel="noopener noreferrer">Catálogo de fontes ↗</a></span><a href="#sobre">Escopo e critérios de uso</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68355a339f8e190',t:'MTc5Njk3OTk5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68355a339f8e190',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script id="pp-barra-loader">
+/* A barra é inserida por JS depois que o React hidrata: o React apaga nós que
+   não conhece, então ela não pode nascer dentro do HTML. */
+(function(){
+  var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/";
+  var NOME="Neonatologia";
+  function monta(){
+    if(document.getElementById("pp-barra")) return;
+    var css=[
+      "#pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#080808;border-bottom:1px solid #232323;font-family:'Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;box-shadow:0 2px 18px rgba(0,0,0,.55)}",
+      "#pp-voltar{display:inline-flex;align-items:center;gap:10px;background:#f4f4f2;color:#080808;border:0;cursor:pointer;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:0 24px;height:42px;white-space:nowrap}",
+      "#pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;outline-offset:-1px}",
+      "#pp-barra .pp-sep{width:1px;height:22px;background:#2f2f2f}",
+      "#pp-barra .pp-logo{display:flex;align-items:center;gap:8px;color:#f4f4f2;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}",
+      "#pp-barra .pp-logo i{width:20px;height:20px;border:1.5px solid #f4f4f2;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}",
+      "#pp-barra .pp-nome{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8a8a86}",
+      "@media(max-width:640px){#pp-barra{height:54px;padding:0 10px;gap:10px}#pp-voltar{height:38px;padding:0 14px;font-size:10px}#pp-barra .pp-nome{display:none}}",
+      "@media print{#pp-barra{display:none!important}}"
+    ].join("");
+    var st=document.createElement("style"); st.id="pp-barra-css"; st.textContent=css;
+    document.head.appendChild(st);
+    var bar=document.createElement("div");
+    bar.id="pp-barra"; bar.setAttribute("role","navigation"); bar.setAttribute("aria-label","Retornar ao painel");
+    bar.innerHTML='<button id="pp-voltar" type="button"><span aria-hidden="true">\u2190</span> Retornar ao painel</button>'+
+      '<span class="pp-sep"></span>'+
+      '<a class="pp-logo" href="'+PAINEL+'"><i>PP</i>acervo pedi\u00e1trico</a>'+
+      '<span class="pp-nome">'+NOME+'</span>';
+    document.body.appendChild(bar);
+    document.body.style.setProperty("padding-top","60px","important");
+    document.body.style.setProperty("box-sizing","border-box");
+    document.getElementById("pp-voltar").addEventListener("click",volta);
+  }
+  function volta(){
+    try{ if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){window.parent.PAINEL_VOLTAR();return;} }catch(e){}
+    if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){history.back();return;}
+    window.location.href=PAINEL;
+  }
+  // tenta em intervalos até o React terminar
+  var n=0;
+  var t=setInterval(function(){ monta(); if(++n>14||document.getElementById("pp-barra")) clearInterval(t); },500);
+  window.addEventListener("load",function(){setTimeout(monta,300);});
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!e.defaultPrevented) volta(); });
+})();
+</script>
+</body>
+</html>
