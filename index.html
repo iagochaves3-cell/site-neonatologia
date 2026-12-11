@@ -14,6 +14,7 @@
   <script src="calc.js" defer></script>
   <script src="app.js" defer></script>
   <script src="neo-gibi.js" defer></script>
+
 <style id="pp-escuro">
 /* ===== tema escuro deste site — acento #7dd3c0 ===== */
 :root,html,body{
@@ -35,7 +36,17 @@
   color-scheme:dark !important;
 }
 /* camada de segurança: só o que ficou claro sem variável */
-html,body{background:#0a1114 !important;color:#f2f1ee !important}
+html,body,.shell,main,section,article,aside,header,footer{background-image:none !important}
+.neo-gibi-2026,body[class*="neo"],body[class]{
+  background:#0a1114 !important;background-image:none !important;color:#f2f1ee !important}
+.neo-gibi-2026 .neo-gibi-masthead{background:#181f22 !important;background-image:none !important;
+  border-color:#3f4547 !important;color:#f2f1ee !important;box-shadow:none !important}
+.neo-gibi-2026 :where(th){background:#22282b !important;color:#f2f1ee !important}
+.sidebar,.shell,.sidebar *{background-color:transparent}
+aside.sidebar{background:#181f22 !important;border-color:#2c3234 !important}
+h1,h2,h3,h4,p,li,dt,dd,td,th,label,span,a{color:inherit}
+
+html,body{background:#0a1114 !important;background-image:none !important;color:#f2f1ee !important}
 body>header,body>nav,body>aside,nav.site,header.site{
   background:#181f22 !important;border-color:#2c3234 !important;color:#f2f1ee !important}
 body>main,body>footer{background:#0a1114 !important;color:#f2f1ee !important}
@@ -52,6 +63,23 @@ img,svg{max-width:100%}
   :root,html,body{--bg:#fff !important;--fg:#000 !important;background:#fff !important;color:#000 !important}
   body>header,body>nav,body>aside{background:#fff !important}
 }
+
+/* neonatologia: variáveis próprias do site (--neo-*) precisam acompanhar o tema */
+:root,.neo-gibi-2026{
+  --neo-ink:#eef2f5 !important; --neo-indigo:#9fb4d8 !important;
+  --neo-purple:#1b2230 !important; --neo-yellow:#2a2416 !important;
+  --neo-peach:#2a1f1a !important; --neo-mint:#12261f !important;
+  --neo-pink:#2a1822 !important; --neo-sky:#141d26 !important;
+  --neo-line:#33404d !important; --neo-shadow:0 6px 0 rgba(0,0,0,.45) !important;
+}
+.neo-gibi-2026 .neo-gibi-masthead{background:#0e161a !important;border-color:#33404d !important;color:#eef2f5 !important}
+.neo-gibi-2026 .shell,.neo-gibi-2026 main,.neo-gibi-2026 .sidebar,
+.neo-gibi-2026 .card,.neo-gibi-2026 article,.neo-gibi-2026 section{
+  background-color:#0a1114 !important;color:#eef2f5 !important}
+.neo-gibi-2026 .sidebar{background-color:#0d1519 !important;border-color:#33404d !important}
+.neo-gibi-2026 h1,.neo-gibi-2026 h2,.neo-gibi-2026 h3,.neo-gibi-2026 h4,
+.neo-gibi-2026 p,.neo-gibi-2026 li,.neo-gibi-2026 a,.neo-gibi-2026 span{color:#eef2f5}
+.neo-gibi-2026 a:hover{color:#7dd3c0 !important}
 </style>
 </head>
 <body class="neo-gibi-2026">
@@ -113,7 +141,7 @@ document.addEventListener("keydown",function(e){{
 }})();
 </script>
 
-  <a class="skip" href="#main">Pular para o conteúdo</a>
+<a class="skip" href="#main">Pular para o conteúdo</a>
   <header class="header neo-gibi-masthead">
     <a class="brand" href="#inicio" aria-label="Neonatologia, início"><span class="brand-mark" aria-hidden="true">N<span>+</span></span><span>NEONATOLOGIA<small>COMPÊNDIO CLÍNICO</small></span></a>
     <nav class="topnav" aria-label="Navegação principal">
